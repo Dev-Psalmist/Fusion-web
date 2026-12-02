@@ -46,6 +46,7 @@ export const DISHES: Dish[] = [
     name: "Spaghetti Bolognese",
     tagline: "Deep tomato and herb ragù, simmered low until it goes sweet.",
     note: "Comfort in a bowl. The one everyone orders twice.",
+    image: "/images/dish-bolognese.jpg",
     category: "Pasta",
   },
   {
@@ -61,6 +62,7 @@ export const DISHES: Dish[] = [
     name: "Asun Rice",
     tagline: "Smoked goat folded through seasoned rice with roasted pepper oil.",
     note: "For the ones who like it loud.",
+    image: "/images/dish-asun-rice.jpg",
     category: "Rice",
     badges: ["Spicy"],
   },
@@ -118,6 +120,7 @@ export const DISHES: Dish[] = [
     name: "Parfait",
     tagline: "Thick yoghurt layered with granola, mango and berries.",
     note: "Breakfast that feels like a treat.",
+    image: "/images/dish-parfait.jpg",
     category: "Yoghurt",
     badges: ["Light"],
   },
