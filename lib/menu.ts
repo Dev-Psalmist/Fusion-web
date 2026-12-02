@@ -78,6 +78,7 @@ export const DISHES: Dish[] = [
     name: "Native Rice",
     tagline: "Palm oil, dried fish and scent leaf. The taste of a Sunday afternoon.",
     note: "Home, on a plate.",
+    image: "/images/dish-native-rice.jpg",
     category: "Rice",
   },
   {
@@ -85,6 +86,7 @@ export const DISHES: Dish[] = [
     name: "Cinnamon Rice & Stew",
     tagline: "Warm cinnamon-scented rice with a rich, slow-cooked stew.",
     note: "Unexpected, then unforgettable.",
+    image: "/images/dish-cinnamon-rice.jpg",
     category: "Rice",
   },
   {
@@ -100,6 +102,7 @@ export const DISHES: Dish[] = [
     name: "Shawarma",
     tagline: "Grilled wrap, crunchy slaw, garlic sauce, house pepper.",
     note: "Wrapped in paper so the good stuff stays inside.",
+    image: "/images/dish-shawarma.jpg",
     category: "Snacks",
   },
   {
@@ -107,6 +110,7 @@ export const DISHES: Dish[] = [
     name: "Burger & Fries",
     tagline: "Smashed patty, melted cheese, brioche bun, hand-cut fries.",
     note: "The weekend cure.",
+    image: "/images/dish-burger.jpg",
     category: "Snacks",
   },
   {
