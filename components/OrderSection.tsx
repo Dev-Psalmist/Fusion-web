@@ -112,7 +112,7 @@ export default function OrderSection({ cart, setQty, clear }: Props) {
           <div className="order__aside">
             <figure className="order__shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/delivery-set.jpg" alt="Fusion juices and a packed meal ready for delivery" loading="lazy" />
+              <img src="/images/delivery-set-9c597062.jpg" alt="Fusion juices and a packed meal ready for delivery" loading="lazy" />
             </figure>
             <span className="eyebrow">Place an order</span>
             <h2 className="h2" style={{ margin: "0.7rem 0 0.9rem" }}>

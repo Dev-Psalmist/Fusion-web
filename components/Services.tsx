@@ -38,7 +38,7 @@ export default function Services() {
         <div className="svc-grid">
           <article className="svc">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/service-menu.jpg" alt="A Fusion pizza, built for a client menu" loading="lazy" />
+            <img src="/images/service-menu-66d73ce0.jpg" alt="A Fusion pizza, built for a client menu" loading="lazy" />
             <span className="svc__kicker">For restaurants · hotels · shortlets</span>
             <h3>Your menu, built by a chef who cooks it.</h3>
             <p>
@@ -65,7 +65,7 @@ export default function Services() {
 
           <article className="svc">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/service-private.jpg" alt="A fresh plate from the Fusion private chef service" loading="lazy" />
+            <img src="/images/service-private-ca99bbfd.jpg" alt="A fresh plate from the Fusion private chef service" loading="lazy" />
             <span className="svc__kicker">Private chef · at your table</span>
             <h3>Professional private service.</h3>
             <p>

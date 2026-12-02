@@ -83,7 +83,7 @@ export default function Hero() {
 
           <div className="hero__art" ref={artRef}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/hero-handoff.jpg" alt="A Fusion Bistro meal, packed and handed straight to you" />
+            <img src="/images/hero-handoff-1d5f489d.jpg" alt="A Fusion Bistro meal, packed and handed straight to you" />
             {/* Sits inside the photo frame so it never collides with the copy or the strip below. */}
             <div className="hero__badge hero__badge--inset">
               <i />

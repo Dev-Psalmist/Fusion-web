@@ -38,7 +38,7 @@ export const DISHES: Dish[] = [
     name: "Native Pasta",
     tagline: "Our signature. Hand-rolled pasta folded through a slow, smoky pepper base.",
     note: "Served hot in a clay bowl with a side of peppered protein.",
-    image: "/images/dish-native-pasta.jpg",
+    image: "/images/dish-native-pasta-b9ee5391.jpg",
     category: "Pasta",
     badges: ["Signature", "Chef’s pick"],
   },
@@ -47,7 +47,7 @@ export const DISHES: Dish[] = [
     name: "Spaghetti Bolognese",
     tagline: "Deep tomato and herb ragù, simmered low until it goes sweet.",
     note: "Comfort in a bowl. The one everyone orders twice.",
-    image: "/images/dish-bolognese.jpg",
+    image: "/images/dish-bolognese-bc4f199d.jpg",
     category: "Pasta",
   },
   {
@@ -55,7 +55,7 @@ export const DISHES: Dish[] = [
     name: "Stir Fry Spaghetti",
     tagline: "Wok-tossed with peppers, spring onion and a whisper of sesame.",
     note: "Bright, smoky, a little addictive.",
-    image: "/images/dish-stirfry.jpg",
+    image: "/images/dish-stirfry-a4b68268.jpg",
     category: "Pasta",
   },
   {
@@ -63,7 +63,7 @@ export const DISHES: Dish[] = [
     name: "Asun Rice",
     tagline: "Smoked goat folded through seasoned rice with roasted pepper oil.",
     note: "For the ones who like it loud.",
-    image: "/images/dish-asun-rice.jpg",
+    image: "/images/dish-asun-rice-ef8b9b2b.jpg",
     category: "Rice",
     badges: ["Spicy"],
   },
@@ -72,7 +72,7 @@ export const DISHES: Dish[] = [
     name: "Pineapple Rice",
     tagline: "Golden rice steamed with fresh pineapple, sweet and gently tart.",
     note: "Served in the pineapple shell when you order the full portion.",
-    image: "/images/dish-pineapple-rice.jpg",
+    image: "/images/dish-pineapple-rice-c3e0f790.jpg",
     category: "Rice",
     badges: ["Most loved"],
   },
@@ -81,7 +81,7 @@ export const DISHES: Dish[] = [
     name: "Native Rice",
     tagline: "Palm oil, dried fish and scent leaf. The taste of a Sunday afternoon.",
     note: "Home, on a plate.",
-    image: "/images/dish-native-rice.jpg",
+    image: "/images/dish-native-rice-624a7be4.jpg",
     category: "Rice",
   },
   {
@@ -89,7 +89,7 @@ export const DISHES: Dish[] = [
     name: "Cinnamon Rice & Stew",
     tagline: "Warm cinnamon-scented rice with a rich, slow-cooked stew.",
     note: "Unexpected, then unforgettable.",
-    image: "/images/dish-cinnamon-rice.jpg",
+    image: "/images/dish-cinnamon-rice-37ab2976.jpg",
     category: "Rice",
   },
   {
@@ -97,7 +97,7 @@ export const DISHES: Dish[] = [
     name: "Rice & Stew",
     tagline: "The classic, done properly. Fried pepper stew, jollof-style rice.",
     note: "Simple never has to mean plain.",
-    image: "/images/dish-rice-stew.jpg",
+    image: "/images/dish-rice-stew-c989e597.jpg",
     category: "Rice",
   },
   {
@@ -105,7 +105,7 @@ export const DISHES: Dish[] = [
     name: "Shawarma",
     tagline: "Grilled wrap, crunchy slaw, garlic sauce, house pepper.",
     note: "Wrapped in paper so the good stuff stays inside.",
-    image: "/images/dish-shawarma.jpg",
+    image: "/images/dish-shawarma-cc3db120.jpg",
     category: "Snacks",
   },
   {
@@ -113,7 +113,7 @@ export const DISHES: Dish[] = [
     name: "Burger & Fries",
     tagline: "Smashed patty, melted cheese, brioche bun, hand-cut fries.",
     note: "The weekend cure.",
-    image: "/images/dish-burger.jpg",
+    image: "/images/dish-burger-3efaef5b.jpg",
     category: "Snacks",
   },
   {
@@ -121,7 +121,7 @@ export const DISHES: Dish[] = [
     name: "Parfait",
     tagline: "Thick yoghurt layered with granola, mango and berries.",
     note: "Breakfast that feels like a treat.",
-    image: "/images/dish-parfait.jpg",
+    image: "/images/dish-parfait-8e2935f5.jpg",
     category: "Yoghurt",
     badges: ["Light"],
   },
@@ -130,7 +130,7 @@ export const DISHES: Dish[] = [
     name: "Plain Yoghurt",
     tagline: "Cultured in-house. Clean, creamy, no added sugar.",
     note: "Good with everything, or on its own.",
-    image: "/images/dish-plain-yoghurt.jpg",
+    image: "/images/dish-plain-yoghurt-5c92cf77.jpg",
     category: "Yoghurt",
     badges: ["Sugar-free"],
   },
@@ -143,7 +143,7 @@ export const JUICES: Juice[] = [
     tagline: "Sweet, sharp, sunshine in a glass.",
     ingredients: "Fresh pineapple · ginger · lime",
     accent: "#E8A93C",
-    image: "/images/juice-pineapple.jpg",
+    image: "/images/juice-pineapple-4372c65d.jpg",
   },
   {
     id: "beetroot-detox",
@@ -151,7 +151,7 @@ export const JUICES: Juice[] = [
     tagline: "Deep ruby cleanse for a heavy week.",
     ingredients: "Beetroot · apple · carrot · lemon",
     accent: "#8E3B54",
-    image: "/images/juice-beetroot.jpg",
+    image: "/images/juice-beetroot-5c934ccd.jpg",
   },
   {
     id: "watermelon",
@@ -159,7 +159,7 @@ export const JUICES: Juice[] = [
     tagline: "Cold-pressed hydration, nothing added.",
     ingredients: "Watermelon · mint",
     accent: "#D45B5B",
-    image: "/images/juice-watermelon.jpg",
+    image: "/images/juice-watermelon-69341742.jpg",
   },
   {
     id: "carrot",
@@ -167,7 +167,7 @@ export const JUICES: Juice[] = [
     tagline: "Earthy, bright, quietly powerful.",
     ingredients: "Carrot · orange · turmeric",
     accent: "#D9822B",
-    image: "/images/juice-carrot.jpg",
+    image: "/images/juice-carrot-35333e1c.jpg",
   },
 ];
 
