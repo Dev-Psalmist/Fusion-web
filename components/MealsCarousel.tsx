@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Plus } from "./icons";
-import { DISHES, PROTEINS, naira, type Dish } from "@/lib/menu";
+import { DISHES, PROTEINS, type Dish } from "@/lib/menu";
 
 type Props = {
-  onAdd: (item: { id: string; name: string; price: number }) => void;
+  onAdd: (item: { id: string; name: string }) => void;
 };
 
 const FILTERS = ["All", "Rice", "Pasta", "Snacks", "Yoghurt"] as const;
@@ -87,7 +87,7 @@ export default function MealsCarousel({ onAdd }: Props) {
 
   const handleAdd = (d: Dish) => {
     if (drag.current.moved) return;
-    onAdd({ id: d.id, name: d.name, price: d.price });
+    onAdd({ id: d.id, name: d.name });
     setAdded(d.id);
     window.setTimeout(() => setAdded((v) => (v === d.id ? null : v)), 1400);
   };
@@ -102,8 +102,8 @@ export default function MealsCarousel({ onAdd }: Props) {
               Plates already <span className="italic olive">plated.</span>
             </h2>
             <p className="lede" style={{ marginTop: "0.9rem" }}>
-              Swipe through what is cooking this week. Every plate is made to order and priced
-              as listed. Tap add, and it lands in your order.
+              Swipe through what is cooking this week. Every plate is made to order, and the
+              kitchen quotes you on WhatsApp. Tap add and it lands in your order.
             </p>
           </div>
 
@@ -146,11 +146,16 @@ export default function MealsCarousel({ onAdd }: Props) {
             <div className="carousel__track">
               {list.map((d) => (
                 <article className="dish" key={d.id}>
-                  <div className="dish__media">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={d.image} alt={d.name} loading="lazy" draggable={false} />
+                  <div className={`dish__media${d.image ? "" : " dish__media--type"}`}>
+                    {d.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={d.image} alt={d.name} loading="lazy" draggable={false} />
+                    ) : (
+                      <span className="dish__type" aria-hidden="true">
+                        {d.category}
+                      </span>
+                    )}
                     <span className="dish__cat">{d.category}</span>
-                    <span className="dish__price">{naira(d.price)}</span>
                   </div>
                   <div className="dish__body">
                     <h3 className="dish__name">{d.name}</h3>
@@ -203,9 +208,9 @@ export default function MealsCarousel({ onAdd }: Props) {
               <button
                 key={p.id}
                 className="protein__chip"
-                onClick={() => onAdd({ id: p.id, name: `${p.name} (protein)`, price: p.price })}
+                onClick={() => onAdd({ id: p.id, name: `${p.name} (protein)` })}
               >
-                {p.name} · {naira(p.price)}
+                {p.name}
               </button>
             ))}
           </div>

@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { ArrowRight, Bag, Instagram, Minus, Phone, Plus, WhatsApp } from "./icons";
-import { CONTACT, naira, whatsappLink } from "@/lib/menu";
+import { CONTACT, whatsappLink } from "@/lib/menu";
 
-export type CartLine = { id: string; name: string; price: number; qty: number };
+export type CartLine = { id: string; name: string; qty: number };
 
 type Props = {
   cart: CartLine[];
@@ -31,7 +31,6 @@ export default function OrderSection({ cart, setQty, clear }: Props) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string; url?: string } | null>(null);
 
-  const total = cart.reduce((s, l) => s + l.price * l.qty, 0);
   const count = cart.reduce((s, l) => s + l.qty, 0);
 
   async function submit(e: React.FormEvent) {
@@ -49,7 +48,7 @@ export default function OrderSection({ cart, setQty, clear }: Props) {
           address,
           when,
           notes,
-          items: cart.map(({ name, price, qty }) => ({ name, price, qty })),
+          items: cart.map(({ name, qty }) => ({ name, qty })),
         }),
       });
       const data = await res.json();
@@ -76,6 +75,10 @@ export default function OrderSection({ cart, setQty, clear }: Props) {
       <div className="wrap">
         <div className="order__grid">
           <div className="order__aside">
+            <figure className="order__shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/delivery-set.jpg" alt="Fusion juices and a packed meal ready for delivery" loading="lazy" />
+            </figure>
             <span className="eyebrow">Place an order</span>
             <h2 className="h2" style={{ margin: "0.7rem 0 0.9rem" }}>
               No dining room. <span className="italic olive">Just your table.</span>
@@ -176,15 +179,8 @@ export default function OrderSection({ cart, setQty, clear }: Props) {
                           <Plus size={11} />
                         </button>
                       </span>
-                      <span style={{ minWidth: 78, textAlign: "right", fontWeight: 700 }}>
-                        {naira(l.price * l.qty)}
-                      </span>
                     </div>
                   ))}
-                  <div className="cart__total">
-                    <span>Total</span>
-                    <span>{naira(total)}</span>
-                  </div>
                 </>
               )}
             </div>

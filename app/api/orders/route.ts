@@ -5,11 +5,7 @@ export const dynamic = "force-dynamic";
 
 const WHATSAPP_NUMBER = process.env.WHATSAPP_NUMBER ?? "2348065913819";
 
-type IncomingItem = { name?: unknown; price?: unknown; qty?: unknown };
-
-function naira(n: number) {
-  return "\u20A6" + n.toLocaleString("en-NG");
-}
+type IncomingItem = { name?: unknown; qty?: unknown };
 
 function makeCode() {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -46,7 +42,6 @@ export async function POST(req: Request) {
   const items = rawItems
     .map((i) => ({
       name: clean(i.name, 80),
-      price: Math.max(0, Math.round(Number(i.price) || 0)),
       qty: Math.min(99, Math.max(1, Math.round(Number(i.qty) || 0))),
     }))
     .filter((i) => i.name.length > 0 && i.qty > 0);
@@ -64,15 +59,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Your order is empty. Add a dish first." }, { status: 400 });
   }
 
-  const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
   const code = makeCode();
 
   const lines = [
     `*New Fusion order · ${code}*`,
     "",
-    ...items.map((i) => `• ${i.qty} × ${i.name} — ${naira(i.price * i.qty)}`),
+    ...items.map((i) => `• ${i.qty} × ${i.name}`),
     "",
-    `*Total: ${naira(total)}*`,
+    "Prices to be confirmed by the kitchen.",
     "",
     `Name: ${name}`,
     `Phone: ${phone}`,
@@ -104,7 +98,6 @@ export async function POST(req: Request) {
           when,
           notes,
           items,
-          total,
           createdAt: new Date().toISOString(),
         }),
       });
@@ -114,5 +107,5 @@ export async function POST(req: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, code, total, whatsappUrl, stored });
+  return NextResponse.json({ ok: true, code, whatsappUrl, stored });
 }

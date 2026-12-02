@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Check } from "./icons";
-import { PLANS, naira, whatsappLink } from "@/lib/menu";
+import { PLANS, whatsappLink } from "@/lib/menu";
 
 export default function MealPlans() {
   const [mode, setMode] = useState<"loss" | "gain">("loss");
@@ -51,9 +51,8 @@ export default function MealPlans() {
               {p.highlight ? <span className="plan__flag">{p.highlight}</span> : null}
               <span className="plan__days">{p.days} days</span>
               <h3 className="plan__name">{p.name}</h3>
-              <div className="plan__price">{naira(p.price)}</div>
               <div className="plan__per">
-                about {naira(Math.round(p.perDay))} per day · billed once
+                Quoted by the chef, based on your week
               </div>
               <ul className="plan__list">
                 {p.includes.map((inc) => (
@@ -67,7 +66,7 @@ export default function MealPlans() {
                 href={whatsappLink(
                   `Hi Fusion! I'd like to start the ${p.name} plan (${p.days} days, ${
                     mode === "loss" ? "weight loss" : "weight gain"
-                  }) at ${naira(p.price)}. Can we talk it through?`
+                  }). Can we talk it through?`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

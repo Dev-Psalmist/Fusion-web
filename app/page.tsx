@@ -18,7 +18,7 @@ export default function Page() {
   const [cart, setCart] = useState<CartLine[]>([]);
 
   const addToCart = useCallback(
-    (item: { id: string; name: string; price: number }) => {
+    (item: { id: string; name: string }) => {
       setCart((prev) => {
         const found = prev.find((l) => l.id === item.id);
         if (found) {

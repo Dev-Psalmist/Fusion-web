@@ -83,7 +83,7 @@ export default function Hero() {
 
           <div className="hero__art" ref={artRef}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/hero-plate.jpg" alt="A Fusion Bistro plate, styled warm and generous" />
+            <img src="/images/hero-handoff.jpg" alt="A Fusion Bistro meal, packed and handed straight to you" />
           </div>
         </div>
       </div>

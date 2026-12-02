@@ -20,16 +20,16 @@ function reply(input: string): string {
     return `Of course. The fastest route is WhatsApp: ${CONTACT.whatsappDisplay}. Tap the button below and the chef picks it up personally.`;
   }
   if (/(plan|weight|loss|gain|bulk|slim|diet)/.test(q)) {
-    return "Two guided plans: Weight Loss (7 days ₦45,000 · 14 days ₦85,000 · 30 days ₦170,000) and Weight Gain (7 days ₦52,000 · 14 days ₦98,000 · 30 days ₦195,000). Each starts with a short call about allergies and your week. Scroll to Meal plans to pick one.";
+    return "Two guided plans: Weight Loss and Weight Gain, in 7, 14 and 30 day lengths. Each starts with a short call about allergies and your week, and the chef quotes you from there. Scroll to Meal plans to pick one.";
   }
   if (/(juice|combo|detox|cleanse|drink)/.test(q)) {
-    return "Juices are ₦4,000 each: Pineapple Twist, Beetroot Detox, Watermelon, Carrot. Combos start at ₦7,500 for the Sunrise Duo and go up to the Wellness Party Pack (10 bottles, ₦36,000). All pressed the morning you order.";
+    return "Juices: Pineapple Twist, Beetroot Detox, Watermelon, Carrot, plus combos from the Sunrise Duo up to the Wellness Party Pack for 8 to 10 guests. All pressed the morning you order, and the kitchen confirms the price on WhatsApp.";
   }
   if (/(deliver|area|location|where|address|lagos|send)/.test(q)) {
     return "We deliver across Lagos: Lekki/Ajah, Ikoyi/VI, Yaba/Surulere, Ikeja/Maryland, Gbagada/Anthony. There is no walk-in address, every order is confirmed by message first. Outside Lagos? Ask the chef and we will quote it.";
   }
   if (/(price|cost|how much|rate|budget)/.test(q)) {
-    return "Rice plates ₦5,000–₦7,000, pasta ₦6,500–₦9,500, snacks ₦6,500–₦8,000, yoghurt ₦5,000–₦7,000, juices ₦4,000. Proteins add ₦3,000–₦4,000. Add anything to your order and the total builds itself.";
+    return "Prices are quoted by the kitchen, because they move with the market and with your portion. Put what you want in your order and tap send, or message the chef on WhatsApp and you will have a quote in minutes.";
   }
   if (/(menu|food|eat|dish|meal|rice|pasta|shawarma|burger)/.test(q)) {
     return "This week: Native Pasta (our signature), Asun Rice, Pineapple Rice, Native Rice, Spaghetti Bolognese, Stir Fry Spaghetti, Shawarma, Burger & Fries, Parfait and fresh yoghurt. Swipe through the Meals section, or tell me a dish and I'll point you to it.";

@@ -1,18 +1,18 @@
 "use client";
 
 import { Check, Plus, Sparkle } from "./icons";
-import { COMBOS, JUICES, naira } from "@/lib/menu";
+import { COMBOS, JUICES } from "@/lib/menu";
 import { useState } from "react";
 
 type Props = {
-  onAdd: (item: { id: string; name: string; price: number }) => void;
+  onAdd: (item: { id: string; name: string }) => void;
 };
 
 export default function JuiceSection({ onAdd }: Props) {
   const [added, setAdded] = useState<string | null>(null);
 
-  const add = (id: string, name: string, price: number) => {
-    onAdd({ id, name, price });
+  const add = (id: string, name: string) => {
+    onAdd({ id, name });
     setAdded(id);
     window.setTimeout(() => setAdded((v) => (v === id ? null : v)), 1400);
   };
@@ -33,21 +33,27 @@ export default function JuiceSection({ onAdd }: Props) {
           </div>
         </div>
 
+        <figure className="juice__feature">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/juice-lineup.jpg" alt="Four Fusion cold-pressed juices, bottled fresh" loading="lazy" />
+        </figure>
+
         <div className="juice__grid">
           {JUICES.map((j) => (
-            <article className="jcard" key={j.id}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={j.image} alt={j.name} loading="lazy" draggable={false} />
-              <div className="jcard__veil" />
+            <article
+              className="jcard jcard--plain"
+              key={j.id}
+              style={{ background: `linear-gradient(165deg, ${j.accent}26, var(--cream))` }}
+            >
               <div className="jcard__body">
                 <h3 className="jcard__name">{j.name}</h3>
                 <p className="jcard__ing">{j.ingredients}</p>
                 <div className="jcard__row">
-                  <span className="jcard__price">{naira(j.price)}</span>
+                  <span className="jcard__tag">{j.tagline}</span>
                   <button
                     className="add-btn"
                     data-added={added === j.id}
-                    onClick={() => add(j.id, j.name, j.price)}
+                    onClick={() => add(j.id, j.name)}
                     aria-label={`Add ${j.name} to order`}
                   >
                     {added === j.id ? <Check size={13} /> : <Plus size={13} />}
@@ -92,15 +98,11 @@ export default function JuiceSection({ onAdd }: Props) {
                     className="add-btn"
                     style={{ marginTop: "0.9rem" }}
                     data-added={added === c.id}
-                    onClick={() => add(c.id, c.name, c.price)}
+                    onClick={() => add(c.id, c.name)}
                   >
                     {added === c.id ? <Check size={13} /> : <Plus size={13} />}
                     {added === c.id ? "Added" : "Add combo"}
                   </button>
-                </div>
-                <div className="combo__price">
-                  <strong>{naira(c.price)}</strong>
-                  {c.was ? <s>{naira(c.was)}</s> : null}
                 </div>
               </article>
             ))}
