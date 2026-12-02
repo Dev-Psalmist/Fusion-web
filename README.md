@@ -149,6 +149,11 @@ What keeps it up:
   orders, which would have silently overwritten stored orders.
 - **Per-IP burst guard.** 120 orders/min per address, in memory. Generous because many
   customers share a carrier IP. Tune with `ORDER_RATE_LIMIT_PER_MIN`.
+- **Kitchen concierge.** `/api/concierge` answers two questions well: which set suits
+  your week, and when each bottle is best drunk. It reads `lib/menu.ts`, so it can never
+  invent a dish or a price, and it runs without a network call. Set `OPENAI_API_KEY`
+  (optionally `CONCIERGE_MODEL`, default `gpt-4o-mini`) to have the same facts answered
+  by a model instead; the built-in advisor stays as the fallback.
 - **CDN caching on photography.** `/images/*` and `/brand/*` are cached for a week with
   `stale-while-revalidate`, so a traffic spike does not hit the origin for photos.
 - **Best-effort storage.** Order storage is optional and never blocks or fails an order.
