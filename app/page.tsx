@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Splash from "@/components/Splash";
 import SiteNav from "@/components/SiteNav";
 import Hero, { Marquee, PromiseStrip } from "@/components/Hero";
 import MealsCarousel from "@/components/MealsCarousel";
@@ -9,6 +8,7 @@ import JuiceSection from "@/components/JuiceSection";
 import MealPlans from "@/components/MealPlans";
 import Services from "@/components/Services";
 import OrderSection, { type CartLine } from "@/components/OrderSection";
+import CartDrawer from "@/components/CartDrawer";
 import LiveChat from "@/components/LiveChat";
 import Footer from "@/components/Footer";
 import { Bag } from "@/components/icons";
@@ -16,6 +16,7 @@ import { PROMISES } from "@/lib/menu";
 
 export default function Page() {
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [cartOpen, setCartOpen] = useState(false);
 
   const addToCart = useCallback(
     (item: { id: string; name: string }) => {
@@ -26,6 +27,9 @@ export default function Page() {
         }
         return [...prev, { ...item, qty: 1 }];
       });
+      // Show the order straight away: the item is visibly in the tray the
+      // moment it is added, instead of only in a form far down the page.
+      setCartOpen(true);
     },
     []
   );
@@ -67,7 +71,6 @@ export default function Page() {
 
   return (
     <>
-      <Splash />
       <SiteNav cartCount={count} />
 
       <main>
@@ -83,11 +86,23 @@ export default function Page() {
 
       <Footer />
 
-      {count > 0 ? (
-        <a className="cart-fab" href="#order" aria-label={`View your order, ${count} items`}>
+      <CartDrawer
+        cart={cart}
+        setQty={setQty}
+        clear={clear}
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+      />
+
+      {count > 0 && !cartOpen ? (
+        <button
+          className="cart-fab"
+          onClick={() => setCartOpen(true)}
+          aria-label={`View your order, ${count} items`}
+        >
           <Bag size={20} />
           <span className="cart-fab__count">{count}</span>
-        </a>
+        </button>
       ) : null}
 
       <LiveChat />

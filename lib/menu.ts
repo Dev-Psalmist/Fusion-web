@@ -14,6 +14,7 @@ export type Juice = {
   tagline: string;
   ingredients: string;
   accent: string;
+  image: string;
 };
 
 export type Combo = {
@@ -129,6 +130,7 @@ export const DISHES: Dish[] = [
     name: "Plain Yoghurt",
     tagline: "Cultured in-house. Clean, creamy, no added sugar.",
     note: "Good with everything, or on its own.",
+    image: "/images/dish-plain-yoghurt.jpg",
     category: "Yoghurt",
     badges: ["Sugar-free"],
   },
@@ -141,6 +143,7 @@ export const JUICES: Juice[] = [
     tagline: "Sweet, sharp, sunshine in a glass.",
     ingredients: "Fresh pineapple · ginger · lime",
     accent: "#E8A93C",
+    image: "/images/juice-pineapple.jpg",
   },
   {
     id: "beetroot-detox",
@@ -148,6 +151,7 @@ export const JUICES: Juice[] = [
     tagline: "Deep ruby cleanse for a heavy week.",
     ingredients: "Beetroot · apple · carrot · lemon",
     accent: "#8E3B54",
+    image: "/images/juice-beetroot.jpg",
   },
   {
     id: "watermelon",
@@ -155,6 +159,7 @@ export const JUICES: Juice[] = [
     tagline: "Cold-pressed hydration, nothing added.",
     ingredients: "Watermelon · mint",
     accent: "#D45B5B",
+    image: "/images/juice-watermelon.jpg",
   },
   {
     id: "carrot",
@@ -162,8 +167,12 @@ export const JUICES: Juice[] = [
     tagline: "Earthy, bright, quietly powerful.",
     ingredients: "Carrot · orange · turmeric",
     accent: "#D9822B",
+    image: "/images/juice-carrot.jpg",
   },
 ];
+
+export const JUICE_INTRO =
+  "Four bottles, pressed the morning you order and bottled cold. Nothing heated, nothing from concentrate, nothing added. Take one on its own, or let the kitchen build a set around what your week looks like.";
 
 export const COMBOS: Combo[] = [
   {

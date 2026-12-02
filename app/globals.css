@@ -56,7 +56,6 @@ body {
   overflow-x: hidden;
 }
 
-body.is-locked { overflow: hidden; }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -184,126 +183,6 @@ h1, h2, h3, h4 {
 
 .btn--sm { padding: 0.7rem 1.15rem; font-size: 0.82rem; }
 .btn--block { width: 100%; }
-
-/* ============================================================
-   SPLASH
-   ============================================================ */
-.splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(120% 90% at 50% 0%, #fffdfa 0%, var(--cream) 45%, var(--sand) 100%);
-  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease), filter 0.75s var(--ease);
-}
-
-.splash--out {
-  opacity: 0;
-  transform: scale(1.06);
-  filter: blur(14px);
-  pointer-events: none;
-}
-
-.splash__glow {
-  position: absolute;
-  width: min(72vw, 620px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 184, 120, 0.28), transparent 68%);
-  filter: blur(28px);
-  animation: breathe 5s ease-in-out infinite;
-}
-
-.splash__card {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 1.4rem;
-  padding: clamp(2.2rem, 6vw, 3.6rem) clamp(2rem, 7vw, 4.4rem);
-  border-radius: var(--r-xl);
-  background: rgba(255, 252, 248, 0.55);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow:
-    0 40px 90px -50px rgba(63, 29, 12, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  animation: cardIn 0.9s var(--ease) both;
-  overflow: hidden;
-}
-
-.splash__card::after {
-  content: "";
-  position: absolute;
-  top: -60%;
-  left: -30%;
-  width: 60%;
-  height: 220%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
-  transform: rotate(12deg);
-  animation: sweep 2.4s var(--ease) 0.35s infinite;
-}
-
-.splash__logo {
-  width: clamp(190px, 40vw, 300px);
-  border-radius: 14px;
-  position: relative;
-  z-index: 1;
-}
-
-.splash__tag {
-  font-family: var(--display);
-  font-style: italic;
-  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
-  color: var(--brown-mid);
-  position: relative;
-  z-index: 1;
-  letter-spacing: 0.01em;
-}
-
-.splash__bar {
-  width: clamp(150px, 34vw, 220px);
-  height: 3px;
-  border-radius: 100px;
-  background: rgba(92, 44, 20, 0.12);
-  overflow: hidden;
-  position: relative;
-  z-index: 1;
-}
-
-.splash__fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: 100px;
-  background: linear-gradient(90deg, var(--olive), var(--olive-light));
-  transition: width 0.35s linear;
-}
-
-.splash__pct {
-  font-size: 0.66rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--brown-soft);
-  font-weight: 700;
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(22px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes sweep {
-  0% { transform: translateX(-140%) rotate(12deg); }
-  100% { transform: translateX(320%) rotate(12deg); }
-}
-@keyframes breathe {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(1.12); opacity: 1; }
-}
 
 /* ============================================================
    NAV
@@ -1463,6 +1342,106 @@ h1, h2, h3, h4 {
   border: 2px solid var(--cream);
 }
 
+
+/* ============================================================
+   ORDER TRAY
+   ============================================================ */
+.tray { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
+.tray__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(63, 29, 12, 0.34);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.tray--open .tray__scrim { opacity: 1; pointer-events: auto; }
+.tray__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(390px, 92vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  border-left: 1px solid var(--line);
+  box-shadow: -30px 0 80px -40px rgba(63, 29, 12, 0.55);
+  transform: translateX(102%);
+  transition: transform 0.5s var(--ease);
+}
+.tray--open .tray__panel { transform: none; pointer-events: auto; }
+.tray__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1.05rem 1.15rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.tray__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive-deep);
+}
+.tray__title b {
+  padding: 0.05rem 0.45rem;
+  border-radius: 100px;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+.tray__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--brown-soft);
+}
+.tray__close:hover { background: rgba(92, 44, 20, 0.07); }
+.tray__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.6rem 1.15rem;
+  align-content: start;
+}
+.tray__empty { padding: 1rem 0; font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+.tray__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.tray__name { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+.tray__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.15rem 1.15rem;
+  border-top: 1px solid var(--line-soft);
+}
+.tray__clear { padding: 0.5rem; font-size: 0.78rem; color: var(--brown-soft); }
+.tray__go { flex: 1; justify-content: center; }
+body.is-drawer-open { overflow: hidden; }
+
+@media (max-width: 760px) {
+  .juice__row { grid-template-columns: repeat(2, 1fr); }
+  .jtile__name { font-size: 0.95rem; }
+}
+
 /* ============================================================
    REVEAL
    ============================================================ */
@@ -1543,18 +1522,64 @@ h1, h2, h3, h4 {
 }
 .dish__media--type .dish__cat { display: none; }
 
-.juice__feature {
-  margin: 0 0 1.4rem;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  background: var(--cream);
+/* Juice bottles, one tile each: a single wide crop of four bottles lost
+   detail and zoomed badly, so each bottle gets its own frame. */
+.juice__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.6rem, 1.5vw, 1.1rem);
+  margin-bottom: 1.3rem;
 }
-.juice__feature img {
+.jtile {
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.jtile:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.jtile__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--sand);
+}
+.jtile__media img {
   width: 100%;
-  height: clamp(210px, 32vw, 360px);
+  height: 100%;
   object-fit: cover;
-  object-position: center 60%;
+  object-position: center;
+}
+.jtile__swatch {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 248, 242, 0.7);
+}
+.jtile__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 0.9rem 0.95rem;
+}
+.jtile__name { font-family: var(--display); font-size: 1rem; line-height: 1.15; }
+
+/* One description for the whole set, not a spec sheet per bottle. */
+.juice__intro {
+  max-width: 68ch;
+  margin: 0 0 clamp(2.4rem, 5vw, 3.4rem);
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--olive-light);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--brown-mid);
 }
 
 .jcard--plain { border: 1px solid var(--line); aspect-ratio: 1 / 1; }

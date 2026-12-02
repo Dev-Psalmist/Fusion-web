@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Plus, Sparkle } from "./icons";
-import { COMBOS, JUICES } from "@/lib/menu";
+import { COMBOS, JUICE_INTRO, JUICES } from "@/lib/menu";
 import { useState } from "react";
 
 type Props = {
@@ -33,42 +33,31 @@ export default function JuiceSection({ onAdd }: Props) {
           </div>
         </div>
 
-        <figure className="juice__feature">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/juice-lineup.jpg" alt="Four Fusion cold-pressed juices, bottled fresh" loading="lazy" />
-        </figure>
-
-        <div className="juice__grid">
+        <div className="juice__row">
           {JUICES.map((j) => (
-            <article
-              className="jcard jcard--plain"
-              key={j.id}
-              style={{ background: `linear-gradient(165deg, ${j.accent}26, var(--cream))` }}
-            >
-              <div className="jcard__body">
-                <h3 className="jcard__name">{j.name}</h3>
-                <p className="jcard__ing">{j.ingredients}</p>
-                <div className="jcard__row">
-                  <span className="jcard__tag">{j.tagline}</span>
-                  <button
-                    className="add-btn"
-                    data-added={added === j.id}
-                    onClick={() => add(j.id, j.name)}
-                    aria-label={`Add ${j.name} to order`}
-                  >
-                    {added === j.id ? <Check size={13} /> : <Plus size={13} />}
-                    {added === j.id ? "Added" : "Add"}
-                  </button>
-                </div>
+            <article className="jtile" key={j.id}>
+              <figure className="jtile__media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={j.image} alt={`${j.name}, cold-pressed`} loading="lazy" />
+                <span className="jtile__swatch" style={{ background: j.accent }} aria-hidden="true" />
+              </figure>
+              <div className="jtile__foot">
+                <h3 className="jtile__name">{j.name}</h3>
+                <button
+                  className="add-btn"
+                  data-added={added === j.id}
+                  onClick={() => add(j.id, j.name)}
+                  aria-label={`Add ${j.name} to order`}
+                >
+                  {added === j.id ? <Check size={13} /> : <Plus size={13} />}
+                  {added === j.id ? "Added" : "Add"}
+                </button>
               </div>
-              <span
-                className="jcard__dot"
-                style={{ position: "absolute", top: "0.9rem", right: "0.9rem", background: j.accent }}
-                aria-hidden="true"
-              />
             </article>
           ))}
         </div>
+
+        <p className="juice__intro">{JUICE_INTRO}</p>
 
         <div className="combos">
           <div className="head" style={{ marginBottom: "1.4rem" }}>

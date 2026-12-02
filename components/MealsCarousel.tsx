@@ -18,7 +18,7 @@ export default function MealsCarousel({ onAdd }: Props) {
   const [added, setAdded] = useState<string | null>(null);
 
   const viewportRef = useRef<HTMLDivElement>(null);
-  const drag = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
+  const drag = useRef({ active: false, startX: 0, startScroll: 0, moved: false, pointerId: -1 });
 
   const list: Dish[] = useMemo(
     () => (filter === "All" ? DISHES : DISHES.filter((d) => d.category === filter)),
@@ -62,31 +62,46 @@ export default function MealsCarousel({ onAdd }: Props) {
     el.scrollBy({ left: dir * w, behavior: "smooth" });
   };
 
-  /* ---- pointer drag (desktop) ---- */
+  /* ---- pointer drag (desktop) ---- *
+   * Capture is taken only once a real drag starts. Capturing on pointerdown
+   * retargets the follow-up mouse events to the viewport, which swallowed the
+   * click on the Add button: tapping Add did nothing. Presses that begin on a
+   * button or link are left entirely to the browser.
+   */
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === "touch") return; // native touch scrolling handles it
     const el = viewportRef.current;
     if (!el) return;
-    drag.current = { active: true, startX: e.clientX, startScroll: el.scrollLeft, moved: false };
-    el.setPointerCapture(e.pointerId);
+    if ((e.target as HTMLElement).closest("button, a")) return;
+    drag.current = { active: true, startX: e.clientX, startScroll: el.scrollLeft, moved: false, pointerId: e.pointerId };
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
     const el = viewportRef.current;
-    if (!el || !drag.current.active) return;
-    const dx = e.clientX - drag.current.startX;
-    if (Math.abs(dx) > 5) drag.current.moved = true;
-    el.scrollLeft = drag.current.startScroll - dx;
+    const d = drag.current;
+    if (!el || !d.active) return;
+    const dx = e.clientX - d.startX;
+    if (!d.moved) {
+      if (Math.abs(dx) <= 5) return;
+      d.moved = true;
+      el.setPointerCapture?.(e.pointerId);
+    }
+    el.scrollLeft = d.startScroll - dx;
   };
 
   const endDrag = (e: React.PointerEvent) => {
     const el = viewportRef.current;
-    if (el && el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
-    drag.current.active = false;
+    const d = drag.current;
+    if (el && d.pointerId >= 0 && el.hasPointerCapture?.(d.pointerId)) {
+      el.releasePointerCapture(d.pointerId);
+    }
+    d.active = false;
+    d.pointerId = -1;
+    // Let the click that follows pointerup run before clearing the drag flag.
+    window.setTimeout(() => { drag.current.moved = false; }, 0);
   };
 
   const handleAdd = (d: Dish) => {
-    if (drag.current.moved) return;
     onAdd({ id: d.id, name: d.name });
     setAdded(d.id);
     window.setTimeout(() => setAdded((v) => (v === d.id ? null : v)), 1400);
