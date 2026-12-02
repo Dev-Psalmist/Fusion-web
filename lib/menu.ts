@@ -143,7 +143,7 @@ export const JUICES: Juice[] = [
     tagline: "Sweet, sharp, sunshine in a glass.",
     ingredients: "Fresh pineapple · ginger · lime",
     accent: "#E8A93C",
-    image: "/images/juice-pineapple-f96248ea.jpg",
+    image: "/images/juice-pineapple-19b7b0b4.jpg",
   },
   {
     id: "beetroot-detox",
@@ -151,7 +151,7 @@ export const JUICES: Juice[] = [
     tagline: "Deep ruby cleanse for a heavy week.",
     ingredients: "Beetroot · apple · carrot · lemon",
     accent: "#8E3B54",
-    image: "/images/juice-beetroot-67607fbc.jpg",
+    image: "/images/juice-beetroot-b0414dba.jpg",
   },
   {
     id: "watermelon",
@@ -159,7 +159,7 @@ export const JUICES: Juice[] = [
     tagline: "Cold-pressed hydration, nothing added.",
     ingredients: "Watermelon · mint",
     accent: "#D45B5B",
-    image: "/images/juice-watermelon-68e12cec.jpg",
+    image: "/images/juice-watermelon-1e27d05a.jpg",
   },
   {
     id: "carrot",
@@ -167,7 +167,7 @@ export const JUICES: Juice[] = [
     tagline: "Earthy, bright, quietly powerful.",
     ingredients: "Carrot · orange · turmeric",
     accent: "#D9822B",
-    image: "/images/juice-carrot-69dd72db.jpg",
+    image: "/images/juice-carrot-d2038128.jpg",
   },
 ];
 
