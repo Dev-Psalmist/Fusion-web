@@ -28,6 +28,7 @@ export default function SiteNav({ cartCount }: { cartCount: number }) {
           <a href="#top" className="nav__brand" aria-label="Fusion Bistro home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/fusion-nav-45c87b2f.png" alt="Fusion Bistro" className="nav__logo" />
+            <span className="nav__tagline">Where Flavour Meets Wellness</span>
           </a>
 
           <nav className="nav__links" aria-label="Primary">
