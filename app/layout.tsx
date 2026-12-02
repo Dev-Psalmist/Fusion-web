@@ -1,7 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Fusion Bistro — Where Flavor Meets Wellness",
   description:
     "Chef-made meals, cold-pressed juices, and guided meal plans for weight loss and weight gain. Menus for restaurants, hotels and shortlets, plus private chef experiences.",
