@@ -298,8 +298,8 @@ export const PROMISES = [
 ];
 
 export const CONTACT = {
-  instagram: "https://instagram.com/fu_sion_x",
-  instagramHandle: "@fu_sion_x",
+  instagram: "https://instagram.com/fusion_bistro._",
+  instagramHandle: "@fusion_bistro._",
   whatsapp: "2348065913819",
   whatsappDisplay: "+234 806 591 3819",
   phone: "+2349119315839",
