@@ -13,12 +13,12 @@ type Props = {
 };
 
 const AREAS = [
-  "Lekki / Ajah",
-  "Ikoyi / Victoria Island",
-  "Yaba / Surulere",
-  "Ikeja / Maryland",
-  "Gbagada / Anthony",
-  "Outside Lagos",
+  "Rayfield / Lamingo",
+  "Jos North / Bukuru",
+  "Tudun Wada / Nassarawa",
+  "Farin Gada / Gada Biu",
+  "University of Jos / Bauchi Road",
+  "Outside Plateau State",
 ];
 
 export default function OrderSection({ cart, setQty, clear }: Props) {

@@ -378,6 +378,13 @@ h1, h2, h3, h4 {
 
 .hero__badge--a { top: 8%; left: -6%; animation: floaty 6s ease-in-out infinite; }
 .hero__badge--b { bottom: 12%; right: -4%; animation: floaty 7.5s ease-in-out 0.8s infinite; }
+.hero__badge--inset {
+  left: 1.1rem;
+  bottom: 1.1rem;
+  right: auto;
+  top: auto;
+  animation: floaty 6s ease-in-out infinite;
+}
 
 .hero__badge i {
   width: 8px; height: 8px; border-radius: 50%;
@@ -1157,7 +1164,6 @@ h1, h2, h3, h4 {
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 .chat-fab:hover { transform: translateY(-3px) scale(1.02); }
-.chat-fab[data-open="true"] { background: var(--olive); }
 
 .chat-fab__dot {
   width: 8px; height: 8px; border-radius: 50%;
@@ -1165,143 +1171,11 @@ h1, h2, h3, h4 {
   box-shadow: 0 0 0 3px rgba(168, 184, 120, 0.3);
   animation: pulse 2s ease-in-out infinite;
 }
-.chat-fab[data-open="true"] .chat-fab__dot { background: var(--cream); }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
 }
-
-.chat-panel {
-  position: fixed;
-  right: clamp(1rem, 3vw, 1.8rem);
-  bottom: calc(clamp(1rem, 3vw, 1.8rem) + 62px);
-  z-index: 81;
-  width: min(370px, calc(100vw - 2rem));
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  background: var(--cream);
-  box-shadow: 0 40px 80px -30px rgba(63, 29, 12, 0.6);
-  border: 1px solid var(--line-soft);
-  display: flex;
-  flex-direction: column;
-  max-height: min(560px, calc(100vh - 8rem));
-  transform-origin: bottom right;
-  animation: chatIn 0.4s var(--ease);
-}
-
-@keyframes chatIn {
-  from { opacity: 0; transform: translateY(14px) scale(0.95); }
-  to { opacity: 1; transform: none; }
-}
-
-.chat-head {
-  padding: 1rem 1.1rem;
-  background: var(--espresso);
-  color: var(--cream);
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.chat-head__avatar {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: var(--olive);
-  display: grid; place-items: center;
-  font-family: var(--display);
-  font-size: 1rem;
-  flex: 0 0 auto;
-}
-
-.chat-head strong { font-size: 0.92rem; display: block; line-height: 1.2; }
-.chat-head span { font-size: 0.72rem; color: rgba(255, 248, 242, 0.6); }
-
-.chat-head__close { margin-left: auto; opacity: 0.7; padding: 0.4rem; }
-.chat-head__close:hover { opacity: 1; }
-
-.chat-body {
-  padding: 1rem;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  flex: 1;
-  background:
-    radial-gradient(60% 40% at 100% 0%, rgba(168, 184, 120, 0.14), transparent 70%),
-    var(--cream);
-}
-
-.bubble {
-  max-width: 84%;
-  padding: 0.7rem 0.95rem;
-  border-radius: 16px;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  animation: bubbleIn 0.3s var(--ease);
-}
-
-@keyframes bubbleIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-
-.bubble--bot {
-  background: var(--cream-2);
-  border: 1px solid var(--line-soft);
-  border-bottom-left-radius: 5px;
-  align-self: flex-start;
-  color: var(--espresso);
-}
-
-.bubble--user {
-  background: var(--olive);
-  color: var(--cream);
-  border-bottom-right-radius: 5px;
-  align-self: flex-end;
-}
-
-.chat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1rem 0.8rem; }
-
-.chip {
-  padding: 0.42rem 0.8rem;
-  border-radius: 100px;
-  border: 1px solid var(--line);
-  background: var(--cream);
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--brown-mid);
-  transition: all 0.2s ease;
-}
-.chip:hover { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
-
-.chat-input {
-  display: flex;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  border-top: 1px solid var(--line-soft);
-  background: var(--cream);
-}
-
-.chat-input input {
-  flex: 1;
-  padding: 0.7rem 0.9rem;
-  border-radius: 100px;
-  border: 1px solid var(--line);
-  background: var(--cream-2);
-  font-size: 0.86rem;
-}
-.chat-input input:focus { outline: none; border-color: var(--olive); }
-
-.chat-input button {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  background: var(--olive);
-  color: var(--cream);
-  display: grid; place-items: center;
-  flex: 0 0 auto;
-  transition: background 0.2s ease;
-}
-.chat-input button:hover { background: var(--olive-deep); }
 
 /* ============================================================
    CART FAB
@@ -1340,6 +1214,16 @@ h1, h2, h3, h4 {
   display: grid; place-items: center;
   padding: 0 5px;
   border: 2px solid var(--cream);
+}
+
+/* Later adds: the tray stays closed and the count pulses instead. */
+.cart-fab--flash .cart-fab__count {
+  animation: countPop 0.7s var(--ease);
+}
+@keyframes countPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.45); background: var(--olive); }
+  100% { transform: scale(1); }
 }
 
 

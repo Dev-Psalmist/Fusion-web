@@ -84,14 +84,12 @@ export default function Hero() {
           <div className="hero__art" ref={artRef}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/hero-handoff.jpg" alt="A Fusion Bistro meal, packed and handed straight to you" />
+            {/* Sits inside the photo frame so it never collides with the copy or the strip below. */}
+            <div className="hero__badge hero__badge--inset">
+              <i />
+              Fresh from the kitchen
+            </div>
           </div>
-        </div>
-      </div>
-
-      <div className="wrap" style={{ position: "relative" }}>
-        <div className="hero__badge hero__badge--a" style={{ position: "absolute", top: "-3rem", right: "2%" }}>
-          <i />
-          Fresh from the kitchen
         </div>
       </div>
     </section>
@@ -162,7 +160,7 @@ export function PromiseStrip() {
         </div>
 
         <p style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: "1.4rem" }}>
-          Delivery across Lagos, orders confirmed on WhatsApp · {CONTACT.whatsappDisplay}
+          Delivery across Jos and Plateau, orders confirmed on WhatsApp · {CONTACT.whatsappDisplay}
         </p>
       </div>
     </section>

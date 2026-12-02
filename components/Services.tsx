@@ -30,7 +30,7 @@ export default function Services() {
             </h2>
             <p className="lede" style={{ marginTop: "0.9rem" }}>
               Fusion is not only a kitchen, it is a chef for hire. Restaurants, hotels, shortlets
-              and private hosts across Lagos bring us in to build something guests remember.
+              and private hosts across Jos and Plateau bring us in to build something guests remember.
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import SiteNav from "@/components/SiteNav";
 import Hero, { Marquee, PromiseStrip } from "@/components/Hero";
 import MealsCarousel from "@/components/MealsCarousel";
@@ -17,6 +17,8 @@ import { PROMISES } from "@/lib/menu";
 export default function Page() {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [flash, setFlash] = useState(false);
+  const trayShown = useRef(false);
 
   const addToCart = useCallback(
     (item: { id: string; name: string }) => {
@@ -27,9 +29,15 @@ export default function Page() {
         }
         return [...prev, { ...item, qty: 1 }];
       });
-      // Show the order straight away: the item is visibly in the tray the
-      // moment it is added, instead of only in a form far down the page.
-      setCartOpen(true);
+      // The tray opens on the first add only, so it proves the item landed.
+      // After that it stays out of the way and the count badge pulses instead.
+      if (!trayShown.current) {
+        trayShown.current = true;
+        setCartOpen(true);
+      } else {
+        setFlash(true);
+        window.setTimeout(() => setFlash(false), 700);
+      }
     },
     []
   );
@@ -96,7 +104,7 @@ export default function Page() {
 
       {count > 0 && !cartOpen ? (
         <button
-          className="cart-fab"
+          className={`cart-fab${flash ? " cart-fab--flash" : ""}`}
           onClick={() => setCartOpen(true)}
           aria-label={`View your order, ${count} items`}
         >

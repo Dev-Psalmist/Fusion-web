@@ -11,7 +11,7 @@ const MAX_BODY_BYTES = 16 * 1024;
 /** Lines in one order. Bounds the work done per request. */
 const MAX_ITEMS = 60;
 /**
- * Per-IP burst guard. Deliberately generous: many Lagos customers reach the
+ * Per-IP burst guard. Deliberately generous: many customers reach the
  * site through the same carrier NAT, so a tight limit would block real buyers
  * long before it blocked an attacker. 120/min is ~2 orders a second from one
  * address; a person ordering dinner never gets near it.

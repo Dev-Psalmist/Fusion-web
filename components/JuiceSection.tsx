@@ -70,7 +70,7 @@ export default function JuiceSection({ onAdd }: Props) {
               </h3>
             </div>
             <span style={{ fontSize: "0.78rem", color: "var(--muted)" }}>
-              Free delivery on any combo within Lagos mainland
+              Free delivery on any combo within Jos
             </span>
           </div>
 

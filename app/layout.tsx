@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Chef-made meals, cold-pressed juices, and guided meal plans for weight loss and weight gain. Menus for restaurants, hotels and shortlets, plus private chef experiences.",
   keywords: [
     "Fusion Bistro",
-    "meal plans Lagos",
+    "meal plans Jos",
     "weight loss meal plan",
     "weight gain meal plan",
     "fresh juice delivery",

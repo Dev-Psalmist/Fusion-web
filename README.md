@@ -148,7 +148,7 @@ What keeps it up:
 - **8-character order codes.** The old 4-character code collided after a few thousand
   orders, which would have silently overwritten stored orders.
 - **Per-IP burst guard.** 120 orders/min per address, in memory. Generous because many
-  Lagos customers share a carrier IP. Tune with `ORDER_RATE_LIMIT_PER_MIN`.
+  customers share a carrier IP. Tune with `ORDER_RATE_LIMIT_PER_MIN`.
 - **CDN caching on photography.** `/images/*` and `/brand/*` are cached for a week with
   `stale-while-revalidate`, so a traffic spike does not hit the origin for photos.
 - **Best-effort storage.** Order storage is optional and never blocks or fails an order.
