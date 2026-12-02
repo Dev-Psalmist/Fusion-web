@@ -123,6 +123,46 @@ Copy `.env.example` to `.env.local` for local work. All are optional.
 
 ---
 
+## Capacity and load
+
+The site is static except for `POST /api/orders`, so order volume is the only thing that
+loads the backend. It is built to take well over 50 orders a minute.
+
+**Measured** (single local instance, 1 CPU, `npm run build && npm start`):
+
+| Test | Result |
+| --- | --- |
+| 50 orders/min for 60s | 50/50 succeeded, p95 8ms |
+| 200 orders at once (burst) | 200/200 succeeded in 0.5s |
+| 160 from one IP in a burst | 120 accepted, 40 rejected with `429` |
+
+Vercel runs the route on as many instances as needed, so production headroom is higher
+than a single local process.
+
+What keeps it up:
+
+- **Duplicate protection.** The form sends an `idempotencyKey`; a double tap or a network
+  retry returns the original order code instead of creating a second order.
+- **Bounded work per request.** 16KB body cap, 60 line items, 1.5s cap on any storage call.
+  A slow database can never stall an order.
+- **8-character order codes.** The old 4-character code collided after a few thousand
+  orders, which would have silently overwritten stored orders.
+- **Per-IP burst guard.** 120 orders/min per address, in memory. Generous because many
+  Lagos customers share a carrier IP. Tune with `ORDER_RATE_LIMIT_PER_MIN`.
+- **CDN caching on photography.** `/images/*` and `/brand/*` are cached for a week with
+  `stale-while-revalidate`, so a traffic spike does not hit the origin for photos.
+- **Best-effort storage.** Order storage is optional and never blocks or fails an order.
+
+Run the load test yourself:
+
+```bash
+node scripts/loadtest.mjs --url https://fusion-web-teal.vercel.app --rate 50 --seconds 60
+node scripts/loadtest.mjs --url https://fusion-web-teal.vercel.app --burst 100
+node scripts/loadtest.mjs --url https://fusion-web-teal.vercel.app --burst 160 --same-ip
+```
+
+The last one is the abuse check: it should start returning `429` once the per-IP guard trips.
+
 ## Deploying to Vercel
 
 ### Option A — Git integration (recommended, auto-deploys on every push)

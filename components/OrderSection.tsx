@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, Bag, Instagram, Minus, Phone, Plus, WhatsApp } from "./icons";
 import { CONTACT, whatsappLink } from "@/lib/menu";
 
@@ -33,38 +33,73 @@ export default function OrderSection({ cart, setQty, clear }: Props) {
 
   const count = cart.reduce((s, l) => s + l.qty, 0);
 
+  // One key per order attempt. If a retry or a double tap repeats the send,
+  // the kitchen still receives a single order.
+  const idemKey = useRef<string>("");
+
+  function freshKey() {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+    return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
     setResult(null);
+
+    const key = idemKey.current || freshKey();
+    idemKey.current = key;
+
+    const body = JSON.stringify({
+      name,
+      phone,
+      area,
+      address,
+      when,
+      notes,
+      items: cart.map(({ name, qty }) => ({ name, qty })),
+      idempotencyKey: key,
+    });
+
     try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          phone,
-          area,
-          address,
-          when,
-          notes,
-          items: cart.map(({ name, qty }) => ({ name, qty })),
-        }),
-      });
-      const data = await res.json();
+      let res: Response | null = null;
+      // One quiet retry covers a dropped connection or a cold-start hiccup.
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          res = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body,
+          });
+          if (res.status < 500) break;
+        } catch {
+          res = null;
+        }
+        if (attempt === 0) await new Promise((r) => setTimeout(r, 700));
+      }
+
+      if (!res) {
+        // Keep the key: if this order did land, a manual retry will not duplicate it.
+        setResult({ ok: false, text: "We couldn't reach the kitchen. Check your connection and try again, or use WhatsApp below." });
+        return;
+      }
+
+      const data = await res.json().catch(() => null);
+      idemKey.current = "";
+
       if (!res.ok) {
         setResult({ ok: false, text: data?.error ?? "Something went wrong. Please try again." });
-      } else {
-        setResult({
-          ok: true,
-          text: `Order ${data.code} is ready to send. Confirm it on WhatsApp and the kitchen takes it from there.`,
-          url: data.whatsappUrl,
-        });
-        if (data.whatsappUrl) window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
-        clear();
+        return;
       }
-    } catch {
-      setResult({ ok: false, text: "We couldn't reach the kitchen. Please use WhatsApp below." });
+
+      setResult({
+        ok: true,
+        text: `Order ${data.code} is ready to send. Confirm it on WhatsApp and the kitchen takes it from there.`,
+        url: data.whatsappUrl,
+      });
+      if (data.whatsappUrl) window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
+      clear();
     } finally {
       setBusy(false);
     }
